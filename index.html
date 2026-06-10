@@ -1,0 +1,902 @@
+
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEIVY LABS - Gestión de Patrocinios para Creadores de Contenido</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0A0A0C',
+                            card: '#121216',
+                            border: '#222227',
+                            accentBlue: '#3b82f6',
+                            accentYellow: '#eab308',
+                            accentRed: '#ef4444'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0A0A0C;
+            color: #F3F4F6;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0A0C;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #222227;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b82f6;
+        }
+    </style>
+</head>
+<body class="min-h-screen selection:bg-blue-600 selection:text-white overflow-x-hidden">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="sticky top-0 z-50 bg-brand-dark/80 backdrop-blur-md border-b border-brand-border">
+        <div class="max-w-6xl mx-auto px-4 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center space-x-3 group">
+                <!-- SVG Recreation of the DeivyLabs Rocket-D Logo -->
+                <svg class="w-10 h-10 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Background Dark Outer Circle (Subtle) -->
+                    <circle cx="250" cy="250" r="230" fill="#121216" stroke="#222227" stroke-width="8"/>
+                    <!-- Styled D & Rocket Shape -->
+                    <g transform="translate(10, 10) scale(0.96)">
+                        <!-- Main Letter D Base -->
+                        <path d="M140 120H250C330 120 380 160 380 240C380 320 330 360 250 360H195" stroke="#FFFFFF" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M140 120V360" stroke="#FFFFFF" stroke-width="32" stroke-linecap="round"/>
+                        <path d="M140 360H380" stroke="#FFFFFF" stroke-width="32" stroke-linecap="round"/>
+                        
+                        <!-- Rocket Body Cutting through the D -->
+                        <path d="M220 310 C210 270, 230 220, 280 170 L300 150 C305 145, 315 145, 320 150 L330 160 C335 165, 335 175, 330 180 L310 200 C260 250, 240 280, 220 310 Z" fill="#FFFFFF" stroke="#0A0A0C" stroke-width="8"/>
+                        <!-- Rocket Wings -->
+                        <path d="M280 170 L260 190 C250 200, 255 210, 265 210 L285 205 Z" fill="#FFFFFF"/>
+                        <path d="M310 200 L330 220 C340 230, 340 240, 330 245 L325 225 Z" fill="#FFFFFF"/>
+                        <!-- Rocket Window -->
+                        <circle cx="305" cy="175" r="8" fill="#0A0A0C" />
+                        <!-- Exhaust Smoke/Flame wrapping around -->
+                        <path d="M218 315 C205 330, 180 350, 170 320 C160 290, 185 260, 200 240 C190 265, 180 280, 195 295 C205 305, 212 310, 218 315 Z" fill="#FFFFFF"/>
+                        <path d="M210 325 C195 345, 175 360, 150 340 C130 320, 145 280, 170 240 C155 270, 150 300, 165 315 C175 325, 195 325, 210 325 Z" fill="#FFFFFF" opacity="0.7"/>
+                    </g>
+                </svg>
+                <div class="flex flex-col">
+                    <span class="text-xl font-extrabold tracking-wider text-white">DEIVY LABS</span>
+                    <span class="text-[9px] font-semibold text-gray-400 uppercase tracking-widest -mt-1">Sponsorships</span>
+                </div>
+            </a>
+
+            <!-- Contact/Apply Navigation -->
+            <div>
+                <a href="#solicitud" class="relative inline-flex items-center justify-center p-0.5 mb-2 mr-2 overflow-hidden text-sm font-medium text-white rounded-lg group bg-gradient-to-br from-cyan-500 to-blue-600 group-hover:from-cyan-500 group-hover:to-blue-600 hover:text-white focus:ring-4 focus:outline-none focus:ring-blue-800 transition-all duration-300">
+                    <span class="relative px-5 py-2.5 transition-all ease-in duration-75 bg-brand-dark rounded-md group-hover:bg-opacity-0">
+                        Solicitar Servicio
+                    </span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-[85vh] flex items-center justify-center px-4 overflow-hidden py-16">
+        <!-- Abstract Glow Backgrounds -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-10 right-10 w-[300px] h-[300px] bg-indigo-500/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto text-center relative z-10 space-y-8">
+            <!-- Tag -->
+            <div class="inline-flex items-center space-x-2 bg-blue-500/10 border border-blue-500/30 px-4 py-1.5 rounded-full text-xs font-semibold text-blue-400 uppercase tracking-wider mx-auto">
+                <span>🚀 Exclusivo para Creadores de Contenido</span>
+            </div>
+
+            <!-- Title -->
+            <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white leading-[1.15]">
+                Consigue oportunidades de <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-400 to-cyan-400">patrocinio</span> para tu contenido.
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto font-medium">
+                Ayudo a creadores de contenido a encontrar empresas interesadas en colaborar con ellos mediante acuerdos de patrocinio adaptados a su audiencia y nicho.
+            </p>
+
+            <!-- Description -->
+            <p class="text-base text-gray-400 max-w-2xl mx-auto leading-relaxed">
+                Mi trabajo consiste en buscar patrocinadores potenciales, contactar empresas, presentar tu canal y ayudarte a generar oportunidades de monetización mediante colaboraciones reales.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="pt-4 flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="#solicitud" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold rounded-xl transition-all duration-300 transform hover:-translate-y-1 shadow-lg shadow-blue-900/40 text-center uppercase tracking-wide">
+                    Solicitar Servicio
+                </a>
+                <a href="#como-funciona" class="w-full sm:w-auto px-8 py-4 bg-brand-card hover:bg-brand-border text-gray-300 hover:text-white font-semibold rounded-xl border border-brand-border transition-all duration-300 text-center">
+                    Ver cómo funciona
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ¿CÓMO FUNCIONA EL SERVICIO? -->
+    <section id="como-funciona" class="py-24 border-t border-brand-border bg-gradient-to-b from-brand-dark to-brand-card/30">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="text-center space-y-4 mb-16">
+                <span class="text-blue-500 font-bold uppercase tracking-widest text-xs">Metodología</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">¿Cómo funciona mi servicio?</h2>
+                <p class="text-gray-400 max-w-xl mx-auto">
+                    Trabajo con creadores de contenido ayudándolos a encontrar oportunidades reales de patrocinio. Me encargo de todo el proceso pesado.
+                </p>
+            </div>
+
+            <!-- Grid Items -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-brand-card border border-brand-border p-6 rounded-2xl transition-all hover:border-blue-500/30">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center mb-6 text-blue-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Búsqueda Inteligente</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Búsqueda exhaustiva de marcas e industrias compatibles con la identidad y el público objetivo de tu canal.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-brand-card border border-brand-border p-6 rounded-2xl transition-all hover:border-blue-500/30">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center mb-6 text-blue-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Contacto Directo</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Envío de propuestas directas a tomadores de decisiones en las marcas elegidas para captar su atención.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-brand-card border border-brand-border p-6 rounded-2xl transition-all hover:border-blue-500/30">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center mb-6 text-blue-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Representación Profesional</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Presento tu canal, métricas clave y propuesta de valor con un estándar profesional corporativo impecable.</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-brand-card border border-brand-border p-6 rounded-2xl transition-all hover:border-blue-500/30">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center mb-6 text-blue-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a19.94 19.94 0 01-6.912-1.472A2 2 0 011 15.172v-5.318a2 2 0 011.088-1.784L8 5V1h6v4l3 3z"></path></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Gestión y Seguimiento</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Hago el seguimiento activo de cada hilo de conversación para mantener a las empresas interesadas.</p>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="bg-brand-card border border-brand-border p-6 rounded-2xl transition-all hover:border-blue-500/30">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center mb-6 text-blue-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Negociación de Acuerdos</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Negociación estratégica para que recibas tarifas acordes a tu nicho según el plan seleccionado.</p>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="bg-brand-card border border-brand-border p-6 rounded-2xl transition-all hover:border-blue-500/30">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center mb-6 text-blue-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Soporte Continuo</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Te acompaño durante la entrega y ejecución del patrocinio para asegurar una relación a largo plazo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ¿POR QUÉ TRABAJAR CONMIGO? -->
+    <section class="py-24 border-t border-brand-border">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Column text -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-blue-500 font-bold uppercase tracking-widest text-xs">Valores del Servicio</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">¿Por qué trabajar conmigo?</h2>
+                    <p class="text-gray-400 leading-relaxed">
+                        Me enfoco en liberarte del tedioso trabajo administrativo de buscar marcas, permitiéndote concentrarte al 100% en lo que mejor haces: crear contenido excelente para tu comunidad.
+                    </p>
+                    <div class="pt-2">
+                        <span class="inline-flex items-center px-4 py-2 rounded-lg bg-green-500/10 border border-green-500/30 text-green-400 font-semibold text-sm">
+                            <span class="w-2 h-2 rounded-full bg-green-500 mr-2 animate-pulse"></span>
+                            Resultados Garantizados o No Pagas
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Right Column Features Stack -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Feature 1 -->
+                    <div class="p-6 bg-brand-card border border-brand-border rounded-2xl flex items-start gap-5 transition-transform hover:-translate-y-1">
+                        <div class="p-3 rounded-xl bg-amber-500/10 text-amber-500 shrink-0">
+                            <!-- Lightning Icon -->
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white mb-1">⚡ Respuesta rápida</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">Valoro el tiempo de los creadores. Intento responder solicitudes y consultas de manera eficiente para mantener una comunicación constante y sin retrasos.</p>
+                        </div>
+                    </div>
+
+                    <!-- Feature 2 -->
+                    <div class="p-6 bg-brand-card border border-brand-border rounded-2xl flex items-start gap-5 transition-transform hover:-translate-y-1">
+                        <div class="p-3 rounded-xl bg-emerald-500/10 text-emerald-500 shrink-0">
+                            <!-- Dollar Icon -->
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white mb-1">💰 Solo cobro si consigo resultados</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">No existen pagos de entrada ni tarifas mensuales de suscripción. La comisión del plan únicamente se aplica cuando cerramos y confirmamos un patrocinio exitoso.</p>
+                        </div>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div class="p-6 bg-brand-card border border-brand-border rounded-2xl flex items-start gap-5 transition-transform hover:-translate-y-1">
+                        <div class="p-3 rounded-xl bg-blue-500/10 text-blue-500 shrink-0">
+                            <!-- Target Icon -->
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white mb-1">🎯 Objetivo claro</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">Ayudar a creadores de contenido a crecer financieramente, asegurar oportunidades de monetización recurrentes y construir un portafolio de patrocinadores sólido y profesional.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PLANES DE SERVICIO -->
+    <section class="py-24 border-t border-brand-border bg-brand-dark/50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center space-y-4 mb-16">
+                <span class="text-blue-500 font-bold uppercase tracking-widest text-xs">Propuesta Comercial</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Planes de Gestión</h2>
+                <p class="text-gray-400 max-w-xl mx-auto">Selecciona el nivel de acompañamiento e intermediación que necesitas para tu canal.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- PLAN BÁSICO -->
+                <div class="bg-brand-card border border-brand-border hover:border-blue-500/30 rounded-3xl p-8 flex flex-col h-full relative group transition-all duration-300">
+                    <div class="mb-6">
+                        <span class="text-blue-400 font-extrabold text-xs tracking-widest uppercase bg-blue-500/10 px-3 py-1 rounded-full">💙 PLAN BÁSICO</span>
+                    </div>
+                    <!-- Commission representation -->
+                    <div class="flex items-baseline mb-6">
+                        <span class="text-5xl font-black text-white">10%</span>
+                        <span class="text-gray-400 ml-2">de comisión</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-6 leading-relaxed">Ideal para creadores autónomos que solo necesitan una mano encontrando contactos iniciales.</p>
+                    
+                    <hr class="border-brand-border mb-6">
+                    
+                    <ul class="space-y-4 mb-8 text-sm text-gray-300 flex-grow">
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-blue-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Búsqueda de patrocinadores compatibles</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-blue-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Contacto inicial con empresas</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-blue-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Presentación del creador (Media Kit)</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-blue-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Gestión básica de oportunidades</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                            <span class="text-emerald-400 font-semibold">Comisión solo sobre acuerdos cerrados</span>
+                        </li>
+                    </ul>
+
+                    <a href="#solicitud" onclick="selectPlan('Básico (10%)')" class="w-full py-3 bg-brand-border hover:bg-blue-600 text-white font-bold rounded-xl text-center transition-all duration-300">
+                        Seleccionar Básico
+                    </a>
+                </div>
+
+                <!-- PLAN ESTÁNDAR -->
+                <div class="bg-brand-card border-2 border-yellow-500/50 hover:border-yellow-500 rounded-3xl p-8 flex flex-col h-full relative group transition-all duration-300 shadow-xl shadow-yellow-950/10">
+                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-yellow-500 text-black text-[10px] font-black tracking-widest px-4 py-1 rounded-full uppercase">
+                        MÁS RECOMENDADO
+                    </div>
+                    <div class="mb-6 mt-2">
+                        <span class="text-yellow-400 font-extrabold text-xs tracking-widest uppercase bg-yellow-500/10 px-3 py-1 rounded-full">💛 PLAN ESTÁNDAR</span>
+                    </div>
+                    <!-- Commission representation -->
+                    <div class="flex items-baseline mb-6">
+                        <span class="text-5xl font-black text-white">15%</span>
+                        <span class="text-gray-400 ml-2">de comisión</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-6 leading-relaxed">Perfecto para creadores que desean apoyo durante la fase de negociación y asesoramiento de precios.</p>
+                    
+                    <hr class="border-brand-border mb-6">
+                    
+                    <ul class="space-y-4 mb-8 text-sm text-gray-300 flex-grow">
+                        <li class="text-yellow-400 text-xs font-bold uppercase tracking-wider mb-2">Incluye todo el plan básico y además:</li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-yellow-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Seguimiento activo de conversaciones</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-yellow-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Negociación básica de acuerdos comerciales</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-yellow-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Asesoría personalizada sobre precios</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-yellow-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Gestión activa de oportunidades</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-yellow-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Soporte cercano durante toda la negociación</span>
+                        </li>
+                    </ul>
+
+                    <a href="#solicitud" onclick="selectPlan('Estándar (15%)')" class="w-full py-3 bg-yellow-500 hover:bg-yellow-400 text-black font-extrabold rounded-xl text-center transition-all duration-300">
+                        Seleccionar Estándar
+                    </a>
+                </div>
+
+                <!-- PLAN PREMIUM -->
+                <div class="bg-brand-card border border-brand-border hover:border-brand-accentRed/30 rounded-3xl p-8 flex flex-col h-full relative group transition-all duration-300">
+                    <div class="mb-6">
+                        <span class="text-brand-accentRed font-extrabold text-xs tracking-widest uppercase bg-red-500/10 px-3 py-1 rounded-full">❤️ PLAN PREMIUM</span>
+                    </div>
+                    <!-- Commission representation -->
+                    <div class="flex items-baseline mb-6">
+                        <span class="text-5xl font-black text-white">20%</span>
+                        <span class="text-gray-400 ml-2">de comisión</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-6 leading-relaxed">Gestión 'llave en mano'. Olvídate de todo excepto de entregar la mención o video pactado.</p>
+                    
+                    <hr class="border-brand-border mb-6">
+                    
+                    <ul class="space-y-4 mb-8 text-sm text-gray-300 flex-grow">
+                        <li class="text-brand-accentRed text-xs font-bold uppercase tracking-wider mb-2">Incluye todo lo anterior y además:</li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-brand-accentRed shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Gestión completa e integral de patrocinios</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-brand-accentRed shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Negociación comercial avanzada e incentivos</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-brand-accentRed shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Comunicación fluida y directa Creador-Empresa</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-brand-accentRed shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Seguimiento continuo durante la colaboración</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-brand-accentRed shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Resolución activa de dudas o incidencias técnicas</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-brand-accentRed shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                            <span class="font-bold">Atención prioritaria 24/7</span>
+                        </li>
+                    </ul>
+
+                    <a href="#solicitud" onclick="selectPlan('Premium (20%)')" class="w-full py-3 bg-brand-border hover:bg-brand-accentRed text-white font-bold rounded-xl text-center transition-all duration-300">
+                        Seleccionar Premium
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CALCULATOR & FORMA DE PAGO -->
+    <section class="py-24 border-t border-brand-border bg-gradient-to-b from-brand-card/20 to-brand-dark">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center space-y-4 mb-12">
+                <span class="text-blue-500 font-bold uppercase tracking-widest text-xs">Transparencia Total</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Solo gano cuando tú ganas</h2>
+                <p class="text-gray-400 max-w-xl mx-auto">Sin costes fijos ni sorpresas ocultas. Simula tus ingresos potenciales usando el simulador dinámico de abajo.</p>
+            </div>
+
+            <!-- Interactive Calculator Widget -->
+            <div class="bg-brand-card border border-brand-border rounded-3xl p-6 sm:p-10 shadow-2xl space-y-8">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-300 mb-4 text-center sm:text-left">
+                        ¿Cuál es el valor estimado del patrocinio que buscas?
+                    </label>
+                    
+                    <div class="flex flex-col sm:flex-row items-center gap-6 mb-6">
+                        <!-- Custom amount display -->
+                        <div class="relative w-full sm:w-1/3">
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 font-bold">$</span>
+                            <input id="sponsor-amount" type="number" value="500" min="50" max="10000" class="w-full pl-8 pr-4 py-3 bg-brand-dark border border-brand-border rounded-xl text-white font-extrabold text-lg focus:outline-none focus:border-blue-500 transition-all">
+                        </div>
+                        
+                        <!-- Range slider -->
+                        <div class="w-full sm:w-2/3">
+                            <input id="sponsor-slider" type="range" min="50" max="5000" step="50" value="500" class="w-full h-2 bg-brand-border rounded-lg appearance-none cursor-pointer accent-blue-500">
+                            <div class="flex justify-between text-[11px] text-gray-500 font-bold mt-2">
+                                <span>$50</span>
+                                <span>$1,000</span>
+                                <span>$2,500</span>
+                                <span>$5,000+</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Plan Buttons Selector inside Calculator -->
+                <div class="grid grid-cols-3 gap-3">
+                    <button onclick="calcPlan(10, this)" class="calc-plan-btn py-3 px-2 bg-blue-500/10 border-2 border-blue-500 text-blue-400 rounded-xl font-bold text-xs sm:text-sm transition-all focus:outline-none">
+                        Básico (10%)
+                    </button>
+                    <button onclick="calcPlan(15, this)" class="calc-plan-btn py-3 px-2 bg-brand-dark border border-brand-border text-gray-400 hover:text-white rounded-xl font-bold text-xs sm:text-sm transition-all focus:outline-none">
+                        Estándar (15%)
+                    </button>
+                    <button onclick="calcPlan(20, this)" class="calc-plan-btn py-3 px-2 bg-brand-dark border border-brand-border text-gray-400 hover:text-white rounded-xl font-bold text-xs sm:text-sm transition-all focus:outline-none">
+                        Premium (20%)
+                    </button>
+                </div>
+
+                <!-- Calculations Output Panel -->
+                <div class="bg-brand-dark rounded-2xl p-6 border border-brand-border grid grid-cols-1 sm:grid-cols-2 gap-6 divide-y sm:divide-y-0 sm:divide-x divide-brand-border">
+                    <!-- Your profit -->
+                    <div class="flex flex-col justify-center text-center sm:text-left sm:pr-6 pb-6 sm:pb-0">
+                        <span class="text-xs font-bold text-emerald-400 tracking-wider uppercase mb-1">Para ti (Creador)</span>
+                        <div class="text-3xl sm:text-4xl font-black text-white">$<span id="creator-profit">425.00</span></div>
+                        <p class="text-gray-500 text-xs mt-1">Ingreso neto libre de comisiones que recibes de la marca.</p>
+                    </div>
+
+                    <!-- Deivy Labs commission -->
+                    <div class="flex flex-col justify-center text-center sm:text-left sm:pl-6 pt-6 sm:pt-0">
+                        <span class="text-xs font-bold text-blue-400 tracking-wider uppercase mb-1">Comisión Deivy Labs</span>
+                        <div class="text-3xl sm:text-4xl font-black text-white">$<span id="deivy-commission">75.00</span></div>
+                        <p class="text-gray-500 text-xs mt-1">Aplicada estrictamente una vez finalizado y cobrado el acuerdo.</p>
+                    </div>
+                </div>
+
+                <!-- Examples from text request -->
+                <div class="pt-4">
+                    <button onclick="toggleExamples()" class="w-full flex items-center justify-between text-xs font-bold text-gray-400 hover:text-white focus:outline-none uppercase tracking-wider py-2">
+                        <span>Ver ejemplos rápidos de cobros</span>
+                        <svg id="chevron-examples" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="quick-examples" class="hidden mt-4 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+                        <div class="bg-brand-dark/50 p-4 rounded-xl border border-brand-border/60">
+                            <p class="font-bold text-white mb-2 text-sm border-b border-brand-border pb-1">Patrocinio de $100</p>
+                            <ul class="space-y-1 text-gray-400">
+                                <li>Plan Básico → <span class="text-white">$10</span></li>
+                                <li>Plan Estándar → <span class="text-white">$15</span></li>
+                                <li>Plan Premium → <span class="text-white">$20</span></li>
+                            </ul>
+                        </div>
+                        <div class="bg-brand-dark/50 p-4 rounded-xl border border-brand-border/60">
+                            <p class="font-bold text-white mb-2 text-sm border-b border-brand-border pb-1">Patrocinio de $500</p>
+                            <ul class="space-y-1 text-gray-400">
+                                <li>Plan Básico → <span class="text-white">$50</span></li>
+                                <li>Plan Estándar → <span class="text-white">$75</span></li>
+                                <li>Plan Premium → <span class="text-white">$100</span></li>
+                            </ul>
+                        </div>
+                        <div class="bg-brand-dark/50 p-4 rounded-xl border border-brand-border/60">
+                            <p class="font-bold text-white mb-2 text-sm border-b border-brand-border pb-1">Patrocinio de $1,000</p>
+                            <ul class="space-y-1 text-gray-400">
+                                <li>Plan Básico → <span class="text-white">$100</span></li>
+                                <li>Plan Estándar → <span class="text-white">$150</span></li>
+                                <li>Plan Premium → <span class="text-white">$200</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESO DE TRABAJO (WIZARD/TIMELINE) -->
+    <section class="py-24 border-t border-brand-border bg-brand-dark/30">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="text-center space-y-4 mb-16">
+                <span class="text-blue-500 font-bold uppercase tracking-widest text-xs">El Camino al Éxito</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Proceso de Trabajo</h2>
+                <p class="text-gray-400 max-w-xl mx-auto">Transparente de principio a fin. Así es como colaboramos juntos.</p>
+            </div>
+
+            <!-- Horizontal / Vertical Timeline -->
+            <div class="relative pl-6 sm:pl-0">
+                <!-- Center timeline line (desktop) / left line (mobile) -->
+                <div class="absolute left-[31px] sm:left-1/2 top-4 bottom-4 w-0.5 bg-brand-border -translate-x-1/2"></div>
+
+                <div class="space-y-12 relative">
+                    <!-- Step 1 -->
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between group">
+                        <div class="w-full sm:w-[45%] text-left sm:text-right order-2 sm:order-1 mt-2 sm:mt-0">
+                            <h4 class="text-lg font-bold text-white">Paso 1: Solicitud del creador</h4>
+                            <p class="text-gray-400 text-sm mt-1">Completa el formulario interactivo al final de esta página y envía tu información vía email para iniciar el proceso.</p>
+                        </div>
+                        <div class="absolute left-4 sm:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-blue-500 border-4 border-brand-dark flex items-center justify-center font-bold text-xs text-white z-10 order-1">1</div>
+                        <div class="hidden sm:block w-[45%] order-3"></div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between group">
+                        <div class="hidden sm:block w-[45%] order-1"></div>
+                        <div class="absolute left-4 sm:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-blue-500 border-4 border-brand-dark flex items-center justify-center font-bold text-xs text-white z-10 order-2">2</div>
+                        <div class="w-full sm:w-[45%] text-left order-3 mt-2 sm:mt-0">
+                            <h4 class="text-lg font-bold text-white">Paso 2: Análisis del canal</h4>
+                            <p class="text-gray-400 text-sm mt-1">Estudio en profundidad tu nicho, volumen de visualizaciones, demografía e interacciones para construir la mejor oferta para los patrocinadores.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between group">
+                        <div class="w-full sm:w-[45%] text-left sm:text-right order-2 sm:order-1 mt-2 sm:mt-0">
+                            <h4 class="text-lg font-bold text-white">Paso 3: Búsqueda de compatibilidad</h4>
+                            <p class="text-gray-400 text-sm mt-1">Filtro marcas que encajen perfectamente con tus valores para garantizar que la publicidad sea natural para tu comunidad.</p>
+                        </div>
+                        <div class="absolute left-4 sm:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-blue-500 border-4 border-brand-dark flex items-center justify-center font-bold text-xs text-white z-10 order-1">3</div>
+                        <div class="hidden sm:block w-[45%] order-3"></div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between group">
+                        <div class="hidden sm:block w-[45%] order-1"></div>
+                        <div class="absolute left-4 sm:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-blue-500 border-4 border-brand-dark flex items-center justify-center font-bold text-xs text-white z-10 order-2">4</div>
+                        <div class="w-full sm:w-[45%] text-left order-3 mt-2 sm:mt-0">
+                            <h4 class="text-lg font-bold text-white">Paso 4: Contacto directo</h4>
+                            <p class="text-gray-400 text-sm mt-1">Contacto personalizado con los departamentos de marketing indicados para presentar tu perfil como creador de alto valor.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between group">
+                        <div class="w-full sm:w-[45%] text-left sm:text-right order-2 sm:order-1 mt-2 sm:mt-0">
+                            <h4 class="text-lg font-bold text-white">Paso 5: Presentación profesional</h4>
+                            <p class="text-gray-400 text-sm mt-1">Entrega de propuestas comerciales atractivas a las marcas, resolviendo dudas y mostrando el retorno de inversión que ofreces.</p>
+                        </div>
+                        <div class="absolute left-4 sm:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-blue-500 border-4 border-brand-dark flex items-center justify-center font-bold text-xs text-white z-10 order-1">5</div>
+                        <div class="hidden sm:block w-[45%] order-3"></div>
+                    </div>
+
+                    <!-- Step 6 -->
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between group">
+                        <div class="hidden sm:block w-[45%] order-1"></div>
+                        <div class="absolute left-4 sm:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-blue-500 border-4 border-brand-dark flex items-center justify-center font-bold text-xs text-white z-10 order-2">6</div>
+                        <div class="w-full sm:w-[45%] text-left order-3 mt-2 sm:mt-0">
+                            <h4 class="text-lg font-bold text-white">Paso 6: Gestión integral</h4>
+                            <p class="text-gray-400 text-sm mt-1">Conduzco los términos de negociación, aclaración de entregables y fechas de cobro de acuerdo al plan de servicios que hayas seleccionado.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 7 -->
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between group">
+                        <div class="w-full sm:w-[45%] text-left sm:text-right order-2 sm:order-1 mt-2 sm:mt-0">
+                            <h4 class="text-lg font-bold text-white text-emerald-400">Paso 7: Acuerdo y Comisión</h4>
+                            <p class="text-gray-400 text-sm mt-1">¡Éxito obtenido! Solo cuando la marca firma, aprueba el acuerdo y transfiere tus honorarios, se procesa la respectiva comisión del servicio.</p>
+                        </div>
+                        <div class="absolute left-4 sm:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-emerald-500 border-4 border-brand-dark flex items-center justify-center font-bold text-xs text-white z-10 order-1">✓</div>
+                        <div class="hidden sm:block w-[45%] order-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLICITUD DE SERVICIO FORM (PREVENTATIVE CHECKLIST + INTERACTIVE EMAIL GENERATOR) -->
+    <section id="solicitud" class="py-24 border-t border-brand-border">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center space-y-4 mb-12">
+                <span class="text-blue-500 font-bold uppercase tracking-widest text-xs">Paso Final</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Solicitar Servicio de Gestión</h2>
+                <p class="text-gray-400 max-w-xl mx-auto">Prepara la información requerida abajo para generar tu solicitud oficial instantánea.</p>
+            </div>
+
+            <!-- Pre-fill form that constructs mailto link -->
+            <div class="bg-brand-card border border-brand-border rounded-3xl p-6 sm:p-10 shadow-xl space-y-8">
+                
+                <!-- Guidelines checklist -->
+                <div class="bg-blue-500/5 border border-blue-500/20 rounded-2xl p-6">
+                    <h3 class="font-extrabold text-white text-base mb-3 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        Instrucciones de Envío
+                    </h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        Por favor, introduce tus datos en el generador a continuación. El botón final abrirá automáticamente tu correo pre-configurado para que lo envíes con un clic.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-gray-300">
+                        <div class="flex items-center gap-2">✓ Sin registros ni contraseñas.</div>
+                        <div class="flex items-center gap-2">✓ Directo a deivylabs@outlook.com</div>
+                        <div class="flex items-center gap-2">✓ Datos 100% seguros en tu cliente de correo.</div>
+                        <div class="flex items-center gap-2">✓ Revisión de solicitudes en 24-48 horas.</div>
+                    </div>
+                </div>
+
+                <!-- Form Fields (Generates draft in real-time) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <!-- Nombre Real -->
+                    <div>
+                        <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Nombre Real *</label>
+                        <input type="text" id="form-name" placeholder="Ej. Carlos Mendoza" oninput="updateMailtoLink()" class="w-full px-4 py-3 bg-brand-dark border border-brand-border rounded-xl text-white text-sm focus:outline-none focus:border-blue-500 transition-all">
+                    </div>
+
+                    <!-- Nombre de creador o canal -->
+                    <div>
+                        <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Nombre de Creador / Canal *</label>
+                        <input type="text" id="form-channel-name" placeholder="Ej. CarlosTecno" oninput="updateMailtoLink()" class="w-full px-4 py-3 bg-brand-dark border border-brand-border rounded-xl text-white text-sm focus:outline-none focus:border-blue-500 transition-all">
+                    </div>
+
+                    <!-- Enlace del canal principal -->
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Enlace del Canal Principal *</label>
+                        <input type="url" id="form-channel-link" placeholder="Ej. https://youtube.com/@carlostecno" oninput="updateMailtoLink()" class="w-full px-4 py-3 bg-brand-dark border border-brand-border rounded-xl text-white text-sm focus:outline-none focus:border-blue-500 transition-all">
+                    </div>
+
+                    <!-- Nicho -->
+                    <div>
+                        <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Nicho del Contenido *</label>
+                        <input type="text" id="form-niche" placeholder="Ej. Tecnología, Gaming, Finanzas..." oninput="updateMailtoLink()" class="w-full px-4 py-3 bg-brand-dark border border-brand-border rounded-xl text-white text-sm focus:outline-none focus:border-blue-500 transition-all">
+                    </div>
+
+                    <!-- Seguidores -->
+                    <div>
+                        <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Número aprox. de seguidores/suscriptores *</label>
+                        <input type="text" id="form-followers" placeholder="Ej. 120,000 en YouTube" oninput="updateMailtoLink()" class="w-full px-4 py-3 bg-brand-dark border border-brand-border rounded-xl text-white text-sm focus:outline-none focus:border-blue-500 transition-all">
+                    </div>
+
+                    <!-- Descripción del contenido -->
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Breve descripción del contenido *</label>
+                        <textarea id="form-desc" rows="3" placeholder="Ej. Hago análisis de smartphones, hardware de PC y tutoriales de productividad..." oninput="updateMailtoLink()" class="w-full px-4 py-3 bg-brand-dark border border-brand-border rounded-xl text-white text-sm focus:outline-none focus:border-blue-500 transition-all"></textarea>
+                    </div>
+
+                    <!-- Objetivo -->
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Objetivo principal al trabajar conmigo *</label>
+                        <input type="text" id="form-target" placeholder="Ej. Delegar la búsqueda de patrocinadores para enfocarme en los videos" oninput="updateMailtoLink()" class="w-full px-4 py-3 bg-brand-dark border border-brand-border rounded-xl text-white text-sm focus:outline-none focus:border-blue-500 transition-all">
+                    </div>
+
+                    <!-- Motivo -->
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Motivo por el que deseas conseguir patrocinadores *</label>
+                        <input type="text" id="form-reason" placeholder="Ej. Profesionalizar mi canal, diversificar ingresos..." oninput="updateMailtoLink()" class="w-full px-4 py-3 bg-brand-dark border border-brand-border rounded-xl text-white text-sm focus:outline-none focus:border-blue-500 transition-all">
+                    </div>
+
+                    <!-- Selección de Plan -->
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Plan que deseas contratar *</label>
+                        <select id="form-plan" onchange="updateMailtoLink()" class="w-full px-4 py-3 bg-brand-dark border border-brand-border rounded-xl text-white text-sm focus:outline-none focus:border-blue-500 transition-all">
+                            <option value="">-- Selecciona un plan --</option>
+                            <option value="Básico (10%)">Plan Básico (10%)</option>
+                            <option value="Estándar (15%)">Plan Estándar (15%)</option>
+                            <option value="Premium (20%)">Plan Premium (20%)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Live Draft Preview Card -->
+                <div class="bg-brand-dark rounded-2xl p-6 border border-brand-border text-xs space-y-3">
+                    <p class="font-bold text-gray-400 uppercase tracking-widest border-b border-brand-border pb-2 flex items-center justify-between">
+                        <span>Vista previa del correo borrador</span>
+                        <span class="text-[10px] text-blue-400 font-semibold lowercase">deivylabs@outlook.com</span>
+                    </p>
+                    <div class="space-y-1.5 text-gray-300 font-mono">
+                        <p><strong class="text-white">Asunto:</strong> Solicitud de Servicio de Gestión de Patrocinios</p>
+                        <hr class="border-brand-border/40 my-2">
+                        <p><strong class="text-white">Nombre:</strong> <span id="prev-name" class="text-gray-400 italic">[Vacío]</span></p>
+                        <p><strong class="text-white">Nombre del canal:</strong> <span id="prev-channel-name" class="text-gray-400 italic">[Vacío]</span></p>
+                        <p><strong class="text-white">Enlace del canal:</strong> <span id="prev-channel-link" class="text-gray-400 italic">[Vacío]</span></p>
+                        <p><strong class="text-white">Nicho:</strong> <span id="prev-niche" class="text-gray-400 italic">[Vacío]</span></p>
+                        <p><strong class="text-white">Suscriptores:</strong> <span id="prev-followers" class="text-gray-400 italic">[Vacío]</span></p>
+                        <p><strong class="text-white">Descripción:</strong> <span id="prev-desc" class="text-gray-400 italic">[Vacío]</span></p>
+                        <p><strong class="text-white">Objetivo:</strong> <span id="prev-target" class="text-gray-400 italic">[Vacío]</span></p>
+                        <p><strong class="text-white">Motivo para trabajar conmigo:</strong> <span id="prev-reason" class="text-gray-400 italic">[Vacío]</span></p>
+                        <p><strong class="text-white">Plan seleccionado:</strong> <span id="prev-plan" class="text-gray-400 italic">[Vacío]</span></p>
+                    </div>
+                </div>
+
+                <!-- Final Call to Action Action Button with mailto: -->
+                <div class="pt-4">
+                    <a id="mailto-btn" href="mailto:deivylabs@outlook.com?subject=Solicitud de Servicio de Gestión de Patrocinios" class="block w-full text-center py-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-extrabold rounded-xl transition-all duration-300 transform hover:-translate-y-1 shadow-lg shadow-blue-900/30 uppercase tracking-wider">
+                        Solicitar Servicio (Enviar por Gmail / Outlook)
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-brand-border bg-brand-dark py-12 text-center text-sm text-gray-500">
+        <div class="max-w-6xl mx-auto px-4 space-y-6">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center space-x-2">
+                    <span class="text-white font-bold tracking-wider">DEIVY LABS</span>
+                    <span class="text-xs text-gray-600">|</span>
+                    <span>Gestión de Patrocinios para Creadores</span>
+                </div>
+                <div class="text-xs text-gray-400">
+                    Email oficial: <a href="mailto:deivylabs@outlook.com" class="text-blue-400 hover:underline">deivylabs@outlook.com</a>
+                </div>
+            </div>
+            <hr class="border-brand-border">
+            <p>© 2026 DEIVY LABS. Todos los derechos reservados. No afiliado con plataformas de pago directas.</p>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT FUNCTIONS -->
+    <script>
+        // Commission Calculator State
+        let currentCommissionPercent = 10; // Default to Basic
+
+        const sponsorInput = document.getElementById('sponsor-amount');
+        const sponsorSlider = document.getElementById('sponsor-slider');
+        const deivyCommissionEl = document.getElementById('deivy-commission');
+        const creatorProfitEl = document.getElementById('creator-profit');
+
+        // Sync inputs
+        sponsorInput.addEventListener('input', function() {
+            let val = parseFloat(this.value);
+            if (isNaN(val)) val = 0;
+            sponsorSlider.value = val;
+            calculateCommission(val);
+        });
+
+        sponsorSlider.addEventListener('input', function() {
+            let val = parseFloat(this.value);
+            sponsorInput.value = val;
+            calculateCommission(val);
+        });
+
+        // Calculate and Update UI values
+        function calculateCommission(amount) {
+            let commission = (amount * currentCommissionPercent) / 100;
+            let profit = amount - commission;
+
+            deivyCommissionEl.innerText = commission.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            creatorProfitEl.innerText = profit.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        // Change plan selected in calculator
+        function calcPlan(percent, buttonElement) {
+            currentCommissionPercent = percent;
+            
+            // Toggle active classes
+            document.querySelectorAll('.calc-plan-btn').forEach(btn => {
+                btn.className = "calc-plan-btn py-3 px-2 bg-brand-dark border border-brand-border text-gray-400 hover:text-white rounded-xl font-bold text-xs sm:text-sm transition-all focus:outline-none";
+            });
+
+            if (percent === 10) {
+                buttonElement.className = "calc-plan-btn py-3 px-2 bg-blue-500/10 border-2 border-blue-500 text-blue-400 rounded-xl font-bold text-xs sm:text-sm transition-all focus:outline-none";
+            } else if (percent === 15) {
+                buttonElement.className = "calc-plan-btn py-3 px-2 bg-yellow-500/10 border-2 border-yellow-500 text-yellow-400 rounded-xl font-bold text-xs sm:text-sm transition-all focus:outline-none";
+            } else if (percent === 20) {
+                buttonElement.className = "calc-plan-btn py-3 px-2 bg-red-500/10 border-2 border-red-500 text-red-400 rounded-xl font-bold text-xs sm:text-sm transition-all focus:outline-none";
+            }
+
+            calculateCommission(parseFloat(sponsorInput.value));
+        }
+
+        // Examples toggle
+        function toggleExamples() {
+            const examplesContainer = document.getElementById('quick-examples');
+            const chevron = document.getElementById('chevron-examples');
+            examplesContainer.classList.toggle('hidden');
+            chevron.classList.toggle('rotate-180');
+        }
+
+        // Programmatic plan selection from plan cards
+        function selectPlan(planValue) {
+            const selectEl = document.getElementById('form-plan');
+            selectEl.value = planValue;
+            updateMailtoLink();
+            
+            // Smoothly updates active button on interactive calculator for visual cohesion
+            let matchPercent = 10;
+            if (planValue.includes("15")) matchPercent = 15;
+            if (planValue.includes("20")) matchPercent = 20;
+
+            const btns = document.querySelectorAll('.calc-plan-btn');
+            if (matchPercent === 10) calcPlan(10, btns[0]);
+            if (matchPercent === 15) calcPlan(15, btns[1]);
+            if (matchPercent === 20) calcPlan(20, btns[2]);
+        }
+
+        // Generate Mailto Link with template fields in real-time
+        function updateMailtoLink() {
+            const name = document.getElementById('form-name').value;
+            const channelName = document.getElementById('form-channel-name').value;
+            const channelLink = document.getElementById('form-channel-link').value;
+            const niche = document.getElementById('form-niche').value;
+            const followers = document.getElementById('form-followers').value;
+            const desc = document.getElementById('form-desc').value;
+            const target = document.getElementById('form-target').value;
+            const reason = document.getElementById('form-reason').value;
+            const plan = document.getElementById('form-plan').value;
+
+            // Live Update Preview text on the page
+            document.getElementById('prev-name').innerText = name || '[Vacío]';
+            document.getElementById('prev-name').className = name ? "text-white font-medium" : "text-gray-400 italic";
+            
+            document.getElementById('prev-channel-name').innerText = channelName || '[Vacío]';
+            document.getElementById('prev-channel-name').className = channelName ? "text-white font-medium" : "text-gray-400 italic";
+
+            document.getElementById('prev-channel-link').innerText = channelLink || '[Vacío]';
+            document.getElementById('prev-channel-link').className = channelLink ? "text-white font-medium break-all" : "text-gray-400 italic";
+
+            document.getElementById('prev-niche').innerText = niche || '[Vacío]';
+            document.getElementById('prev-niche').className = niche ? "text-white font-medium" : "text-gray-400 italic";
+
+            document.getElementById('prev-followers').innerText = followers || '[Vacío]';
+            document.getElementById('prev-followers').className = followers ? "text-white font-medium" : "text-gray-400 italic";
+
+            document.getElementById('prev-desc').innerText = desc || '[Vacío]';
+            document.getElementById('prev-desc').className = desc ? "text-white font-medium" : "text-gray-400 italic";
+
+            document.getElementById('prev-target').innerText = target || '[Vacío]';
+            document.getElementById('prev-target').className = target ? "text-white font-medium" : "text-gray-400 italic";
+
+            document.getElementById('prev-reason').innerText = reason || '[Vacío]';
+            document.getElementById('prev-reason').className = reason ? "text-white font-medium" : "text-gray-400 italic";
+
+            document.getElementById('prev-plan').innerText = plan || '[Vacío]';
+            document.getElementById('prev-plan').className = plan ? "text-blue-400 font-extrabold" : "text-gray-400 italic";
+
+            // Construct body
+            const emailSubject = "Solicitud de Servicio de Gestión de Patrocinios - " + (channelName || name || "Creador");
+            
+            const emailBody = `Nombre: ${name || ''}
+Nombre del canal: ${channelName || ''}
+Enlace del canal: ${channelLink || ''}
+Nicho: ${niche || ''}
+Suscriptores: ${followers || ''}
+Descripción: ${desc || ''}
+Objetivo: ${target || ''}
+Motivo para trabajar conmigo: ${reason || ''}
+Plan seleccionado: ${plan || ''}`;
+
+            // Set final mailto link securely
+            const mailtoBtn = document.getElementById('mailto-btn');
+            mailtoBtn.href = `mailto:deivylabs@outlook.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+        }
+
+        // Initialize values on load
+        window.onload = function() {
+            calculateCommission(500);
+            updateMailtoLink();
+        }
+    </script>
+</body>
+</html>
